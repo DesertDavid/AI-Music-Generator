@@ -1,0 +1,5 @@
+.env
+songs/
+engine.log
+presets.json
+node_modules/

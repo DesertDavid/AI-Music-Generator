@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cadence — AI Music Generator</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f2a33a'/%3E%3Cpath d='M9 20V12M14 24V8M19 21V11M24 18v-4' stroke='%23191410' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="brand-name">Cadence</span>
+    </div>
+    <div class="top-right">
+      <div class="segmented" role="radiogroup" aria-label="Engine">
+        <button type="button" role="radio" data-engine="local" aria-checked="true"><span class="dot" id="dot-local"></span>Local GPU</button>
+        <button type="button" role="radio" data-engine="cloud" aria-checked="false"><span class="dot" id="dot-cloud"></span>Cloud</button>
+      </div>
+      <button type="button" class="icon-btn" id="open-settings" aria-label="Settings" title="Settings">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h.1a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="composer" aria-label="Create a song">
+      <h1>Make a song</h1>
+      <p class="engine-note" id="engine-note"></p>
+
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" id="tab-idea" aria-selected="true" aria-controls="pane-idea">Simple idea</button>
+        <button type="button" role="tab" id="tab-lyrics" aria-selected="false" aria-controls="pane-lyrics">My lyrics</button>
+      </div>
+
+      <div id="pane-idea" role="tabpanel" aria-labelledby="tab-idea">
+        <label for="idea">Describe your song</label>
+        <textarea id="idea" rows="4" maxlength="600" placeholder="A warm acoustic song about driving home at sunset after a long year away"></textarea>
+        <div class="chips" id="idea-chips" aria-label="Examples"></div>
+      </div>
+
+      <div id="pane-lyrics" role="tabpanel" aria-labelledby="tab-lyrics" hidden>
+        <p class="draft-note" id="draft-note" hidden></p>
+        <label for="title">Title <span class="optional">optional</span></label>
+        <input id="title" type="text" maxlength="80" placeholder="Untitled song">
+        <div class="label-row">
+          <label for="lyrics">Lyrics</label>
+          <span class="counter" id="lyrics-count">0 / 4000</span>
+        </div>
+        <div class="tag-row">
+          <div class="chips tags" id="tag-chips" aria-label="Insert section"></div>
+          <select id="structure" class="mini" aria-label="Insert a song structure"></select>
+        </div>
+        <textarea id="lyrics" rows="11" maxlength="4000" placeholder="[Verse]&#10;Paste or write your lyrics here&#10;&#10;[Chorus]&#10;Mark sections with tags so the song knows its shape"></textarea>
+        <div class="line-check" id="line-check" hidden></div>
+        <label for="style">Style</label>
+        <input id="style" type="text" maxlength="400" placeholder="indie pop, bright guitars, female vocal, 110 bpm">
+        <div class="chips" id="style-chips" aria-label="Add to style"></div>
+        <div class="presets">
+          <span class="presets-label">My styles</span>
+          <div class="chips" id="preset-chips"></div>
+          <button type="button" class="chip add" id="save-preset">+ Save current style</button>
+        </div>
+        <div class="pair">
+          <div class="field">
+            <label for="bpm">Tempo <span class="optional">BPM, optional</span></label>
+            <input id="bpm" type="number" min="40" max="220" step="1" placeholder="Auto">
+          </div>
+          <div class="field">
+            <label for="key">Key <span class="optional">optional</span></label>
+            <select id="key"><option value="">Auto</option></select>
+          </div>
+        </div>
+      </div>
+
+      <div class="options">
+        <div class="field">
+          <label for="duration" id="duration-label">Length</label>
+          <select id="duration">
+            <option value="auto">Auto</option>
+            <option value="30">0:30</option>
+            <option value="60">1:00</option>
+            <option value="120" selected>2:00</option>
+            <option value="180">3:00</option>
+            <option value="240">4:00</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="language">Vocal language</label>
+          <select id="language"></select>
+        </div>
+        <div class="field" id="variations-field">
+          <label for="variations">Takes</label>
+          <select id="variations">
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+          </select>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="instrumental">
+          <span class="track" aria-hidden="true"></span>
+          Instrumental
+        </label>
+        <label class="switch" id="quality-field" hidden>
+          <input type="checkbox" id="quality">
+          <span class="track" aria-hidden="true"></span>
+          Studio quality <span class="optional">slower, more detailed</span>
+        </label>
+      </div>
+
+      <p class="form-error" id="form-error" role="alert" hidden></p>
+      <div class="actions">
+        <button type="button" class="secondary" id="draft" hidden>Write lyrics first</button>
+        <button type="button" class="primary" id="generate">Generate song</button>
+      </div>
+    </section>
+
+    <section class="library" aria-label="Your songs">
+      <div class="library-head">
+        <h2>Your songs</h2>
+        <span class="count" id="song-count"></span>
+      </div>
+      <div id="jobs"></div>
+      <div id="songs"></div>
+      <div class="empty" id="empty" hidden>
+        <span class="logo big" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <p>Nothing here yet. Describe a song or paste lyrics, then press Generate.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="player" id="player" hidden>
+    <button type="button" class="play-btn" id="player-toggle" aria-label="Play"></button>
+    <div class="player-info">
+      <div class="player-title" id="player-title"></div>
+      <div class="player-seek">
+        <span id="player-time">0:00</span>
+        <input type="range" id="player-range" min="0" max="1000" value="0" aria-label="Seek">
+        <span id="player-length">0:00</span>
+      </div>
+    </div>
+    <audio id="audio" preload="metadata"></audio>
+  </footer>
+
+  <dialog id="settings">
+    <form method="dialog" id="settings-form">
+      <h2>Settings</h2>
+      <h3>Cloud engine — ElevenLabs Music</h3>
+      <p>Optional. Paste your own ElevenLabs API key to make songs in the cloud. It needs a paid ElevenLabs plan and each song uses your credits. The key is saved only in a <code>.env</code> file on this computer.</p>
+      <label for="eleven-key">API key</label>
+      <input id="eleven-key" type="password" autocomplete="off" placeholder="Paste key">
+      <p class="key-state" id="key-state"></p>
+      <div class="dialog-actions">
+        <button type="button" class="ghost" id="remove-key">Remove key</button>
+        <span class="spacer"></span>
+        <button type="submit" class="ghost" value="cancel">Close</button>
+        <button type="button" class="primary small" id="save-key">Save key</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

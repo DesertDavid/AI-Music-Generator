@@ -1,0 +1,9 @@
+{
+  "name": "cadence",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test --experimental-test-coverage \"tests/*.test.mjs\""
+  }
+}
