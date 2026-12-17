@@ -23,12 +23,13 @@ NVIDIA GPU with 8 GB of memory.
 
 ## Setting up the local engine on a new PC
 
-The engine and its models (about 16 GB) are not in this repository. Windows cannot load the
-GPU libraries from a deep folder, so install it at a short path:
+The engine and its models (about 16 GB) are not in this repository. They go in an `engine`
+folder next to `server.mjs`. Windows cannot load the GPU libraries from a deep folder, so keep
+the app itself at a short path (for example `D:\Apps\Music`). From the app folder:
 
 ```powershell
-git clone --depth 1 https://github.com/ACE-Step/ACE-Step-1.5.git $HOME\.cache\cadence-music\engine
-cd $HOME\.cache\cadence-music\engine
+git clone --depth 1 https://github.com/ACE-Step/ACE-Step-1.5.git engine
+cd engine
 pip install uv
 python -m uv sync
 ```

@@ -25,8 +25,11 @@ const MAX_BODY = 64 * 1024;
 
 const settings = loadEnv(ENV_FILE);
 const library = createLibrary(path.join(ROOT, 'songs'));
-// The engine lives at a short path: Windows cannot load its GPU libraries from deep folders.
-const ENGINE_DIR = settings.CADENCE_ENGINE_DIR || path.join(os.homedir(), '.cache', 'cadence-music', 'engine');
+// The engine sits in ./engine next to the app (older installs: ~/.cache/cadence-music/engine).
+// Keep the whole path short: Windows cannot load the engine's GPU libraries from deep folders.
+const LOCAL_ENGINE = path.join(ROOT, 'engine');
+const ENGINE_DIR = settings.CADENCE_ENGINE_DIR
+  || (fs.existsSync(LOCAL_ENGINE) ? LOCAL_ENGINE : path.join(os.homedir(), '.cache', 'cadence-music', 'engine'));
 const engine = createEngine({ dir: ENGINE_DIR, logFile: path.join(ROOT, 'engine.log') });
 const presets = createPresets(path.join(ROOT, 'presets.json'));
 const jobs = new Map();
