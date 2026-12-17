@@ -1,4 +1,4 @@
-// Cadence UI. All user text is rendered with textContent — never innerHTML.
+// Desert Music Studio UI. All user text is rendered with textContent — never innerHTML.
 import { STRUCTURES, buildSkeleton, checkLyrics } from './lyrics-tools.js';
 
 const $ = (id) => document.getElementById(id);

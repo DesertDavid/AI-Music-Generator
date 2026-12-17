@@ -1,6 +1,6 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "cadence", "runtimeExecutable": "node", "runtimeArgs": ["server.mjs"], "port": 5177 }
+    { "name": "desert-music-studio", "runtimeExecutable": "node", "runtimeArgs": ["server.mjs"], "port": 5177 }
   ]
 }

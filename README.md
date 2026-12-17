@@ -1,4 +1,4 @@
-# Cadence — AI Music Generator
+# Desert Music Studio — AI Music Generator
 
 Paste lyrics or describe a song, and get a full track with sung vocals. Runs on your own
 GPU with the open-source [ACE-Step 1.5](https://github.com/ACE-Step/ACE-Step-1.5) engine;

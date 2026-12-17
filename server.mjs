@@ -1,4 +1,4 @@
-// Cadence — AI music generator. Zero-dependency Node server.
+// Desert Music Studio — AI music generator. Zero-dependency Node server.
 // Serves the UI, runs the local ACE-Step engine, and proxies the optional cloud engine.
 import http from 'node:http';
 import fs from 'node:fs';
@@ -215,12 +215,12 @@ function openBrowser() {
 
 server.on('error', (err) => {
   if (err.code !== 'EADDRINUSE') throw err;
-  console.log(`Cadence is already running at http://localhost:${PORT}`);
+  console.log(`Desert Music Studio is already running at http://localhost:${PORT}`);
   openBrowser();
 });
 
 server.listen(PORT, HOST, () => {
-  console.log(`Cadence is running at http://localhost:${PORT}`);
+  console.log(`Desert Music Studio is running at http://localhost:${PORT}`);
   console.log('Keep this window open while you use the app. Close it to stop.');
   engine.start();
   openBrowser();
